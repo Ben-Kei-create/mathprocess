@@ -45,7 +45,7 @@ struct UnitSelectView: View {
 
     private func section(for grade: Grade) -> some View {
         let units = data.units
-            .filter { $0.grade == grade }
+            .filter { $0.grade == grade && $0.isAvailable }  // 1.0 では準備中の単元を出さない
             .sorted { $0.order < $1.order }
         return VStack(alignment: .leading, spacing: TKSpacing.sm) {
             HStack(alignment: .firstTextBaseline) {
