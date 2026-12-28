@@ -24,7 +24,6 @@ struct HomeView: View {
                     recommendation
                     todaysFocus
                     weeklyStrip
-                    AdSlot(placement: .homeBottom)
                 }
                 .padding(.horizontal, TKSpacing.md)
                 .padding(.top, TKSpacing.md)
@@ -42,12 +41,19 @@ struct HomeView: View {
         }
     }
 
+    private var headerSubtitle: String {
+        if let id = store.lastUnitId, let unit = data.unit(id: id) {
+            return "\(unit.grade.rawValue) > \(unit.title)"
+        }
+        return "中学数学"
+    }
+
     private var header: some View {
         VStack(alignment: .leading, spacing: TKSpacing.xs) {
             Text("解け√ルート")
                 .font(TKType.title)
                 .foregroundStyle(TKColor.textPrimary)
-            Text("中1 > 一次方程式")
+            Text(headerSubtitle)
                 .font(TKType.caption)
                 .foregroundStyle(TKColor.textSecondary)
         }

@@ -18,7 +18,7 @@ struct CalendarHabitGrid: View {
             }
 
             LazyVGrid(columns: columns, spacing: 6) {
-                ForEach(daysInGrid, id: \.self) { day in
+                ForEach(Array(daysInGrid.enumerated()), id: \.offset) { _, day in
                     cell(for: day)
                 }
             }

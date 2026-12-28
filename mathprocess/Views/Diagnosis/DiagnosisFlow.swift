@@ -24,6 +24,8 @@ struct DiagnosisFlow: View {
                 }
                 store.save()
             }
+        } else if problems.isEmpty {
+            missingDiagnosis
         } else {
             quizContent
         }
@@ -31,8 +33,23 @@ struct DiagnosisFlow: View {
 
     private var problems: [DiagnosisProblem] { data.diagnosis(for: unitId) }
 
+    private var missingDiagnosis: some View {
+        VStack(spacing: TKSpacing.md) {
+            Text("診断問題を読み込めませんでした。")
+                .font(TKType.subtitle)
+                .foregroundStyle(TKColor.textPrimary)
+            PrimaryButton("ホームへ進む") {
+                store.profile.hasCompletedDiagnosis = true
+                store.save()
+            }
+        }
+        .padding(TKSpacing.lg)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(TKColor.background.ignoresSafeArea())
+    }
+
     private var quizContent: some View {
-        let p = problems[index]
+        let p = problems[min(index, problems.count - 1)]
         return VStack(alignment: .leading, spacing: TKSpacing.lg) {
             HStack {
                 Text("ルート診断テスト")

@@ -67,7 +67,7 @@ struct PracticeRunnerView: View {
             PrimaryButton("元の問題に戻る", systemImage: "arrow.uturn.left") {
                 dismiss()
             }
-            PrimaryButton("ホームに戻る", style: .soft) {
+            PrimaryButton("とじる", style: .soft) {
                 dismiss()
             }
         }

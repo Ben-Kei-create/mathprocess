@@ -30,8 +30,6 @@ struct ReviewBoxView: View {
                     ForEach(store.reviewItems) { item in
                         row(item)
                     }
-                    AdSlot(placement: .logBottom)
-                        .padding(.top, TKSpacing.lg)
                 }
                 .padding(.horizontal, TKSpacing.md)
                 .padding(.top, TKSpacing.md)
