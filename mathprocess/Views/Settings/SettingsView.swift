@@ -3,7 +3,6 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(ProgressStore.self) private var store
     @State private var showResetAlert = false
-    @State private var showRemoveAdsAlert = false
 
     var body: some View {
         NavigationStack {
@@ -11,10 +10,8 @@ struct SettingsView: View {
                 VStack(spacing: TKSpacing.lg) {
                     timeCard
                     lifestyleCard
-                    purchaseCard
                     aboutCard
                     dangerCard
-                    AdSlot(placement: .settingsBottom)
                 }
                 .padding(.horizontal, TKSpacing.md)
                 .padding(.top, TKSpacing.md)
@@ -28,15 +25,6 @@ struct SettingsView: View {
             Button("キャンセル", role: .cancel) {}
         } message: {
             Text("学習記録とふくしゅう箱もリセットされます。")
-        }
-        .alert("広告非表示購入", isPresented: $showRemoveAdsAlert) {
-            Button("OK") {
-                store.profile.adsRemoved = true
-                store.save()
-            }
-            Button("キャンセル", role: .cancel) {}
-        } message: {
-            Text("（プロトタイプ）実際の購入処理は組み込まれていません。\nOK で広告非表示状態を有効化します。")
         }
     }
 
@@ -76,39 +64,40 @@ struct SettingsView: View {
         }
     }
 
-    private var purchaseCard: some View {
-        SectionCard("購入") {
-            HStack {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("広告を非表示にする")
-                        .foregroundStyle(TKColor.textPrimary)
-                    Text(store.profile.adsRemoved ? "購入済み" : "ホームと記録の広告枠を消します")
-                        .font(TKType.caption)
-                        .foregroundStyle(TKColor.textSecondary)
+    private var aboutCard: some View {
+        SectionCard("このアプリについて") {
+            VStack(alignment: .leading, spacing: TKSpacing.sm) {
+                Text("解け√ルート 1.0")
+                    .foregroundStyle(TKColor.textPrimary)
+                Text("解けないを、解けるルートに変える。")
+                    .font(TKType.caption)
+                    .foregroundStyle(TKColor.textSecondary)
+                Text("学習記録は端末の中にだけ保存されます。アカウント登録はありません。")
+                    .font(TKType.caption)
+                    .foregroundStyle(TKColor.textSecondary)
+
+                Link(destination: AppLinks.support) {
+                    aboutLinkRow("サポート", systemImage: "questionmark.circle")
                 }
-                Spacer()
-                if store.profile.adsRemoved {
-                    Image(systemName: "checkmark.circle.fill")
-                        .foregroundStyle(TKColor.success)
-                } else {
-                    Button("購入") { showRemoveAdsAlert = true }
-                        .buttonStyle(.borderedProminent)
-                        .tint(TKColor.accent)
+                Link(destination: AppLinks.privacy) {
+                    aboutLinkRow("プライバシーポリシー", systemImage: "hand.raised")
                 }
             }
         }
     }
 
-    private var aboutCard: some View {
-        SectionCard("このアプリについて") {
-            VStack(alignment: .leading, spacing: TKSpacing.xs) {
-                Text("解け√ルート v0.1 (MVP)")
-                    .foregroundStyle(TKColor.textPrimary)
-                Text("解けないを、解けるルートに変える。")
-                    .font(TKType.caption)
-                    .foregroundStyle(TKColor.textSecondary)
-            }
+    private func aboutLinkRow(_ title: String, systemImage: String) -> some View {
+        HStack {
+            Image(systemName: systemImage)
+                .foregroundStyle(TKColor.accent)
+            Text(title)
+                .foregroundStyle(TKColor.textPrimary)
+            Spacer()
+            Image(systemName: "arrow.up.right")
+                .font(TKType.caption)
+                .foregroundStyle(TKColor.textTertiary)
         }
+        .padding(.vertical, 4)
     }
 
     private var dangerCard: some View {

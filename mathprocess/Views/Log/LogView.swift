@@ -13,7 +13,6 @@ struct LogView: View {
                     summaryCard
                     monthCalendar
                     achievementsCard
-                    AdSlot(placement: .logBottom)
                 }
                 .padding(.horizontal, TKSpacing.md)
                 .padding(.top, TKSpacing.md)

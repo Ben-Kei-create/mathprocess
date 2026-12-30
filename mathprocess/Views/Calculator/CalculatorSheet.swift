@@ -40,8 +40,32 @@ struct CalculatorSheet: View {
             row(["7","8","9","×"])
             row(["4","5","6","-"])
             row(["1","2","3","+"])
-            row(["0","0",".","="])
+            lastRow
         }
+    }
+
+    private var lastRow: some View {
+        HStack(spacing: TKSpacing.sm) {
+            calcKey("0")
+                .frame(maxWidth: .infinity)
+            calcKey(".")
+            calcKey("=")
+        }
+    }
+
+    private func calcKey(_ k: String) -> some View {
+        Button {
+            handle(k)
+        } label: {
+            Text(k)
+                .font(TKType.title)
+                .frame(maxWidth: .infinity)
+                .frame(height: 56)
+                .background(bg(k))
+                .foregroundStyle(fg(k))
+                .clipShape(RoundedRectangle(cornerRadius: TKRadius.medium))
+        }
+        .buttonStyle(.plain)
     }
 
     private func row(_ keys: [String]) -> some View {

@@ -20,9 +20,9 @@ struct ProblemView: View {
             if let vm {
                 content(vm)
             } else {
-                Color.clear
+                missingProblem
                     .onAppear {
-                        if let p = data.problem(id: problemId) {
+                        if let p = data.problem(id: problemId), !p.steps.isEmpty {
                             vm = ProblemViewModel(problem: p)
                         }
                     }
@@ -32,13 +32,34 @@ struct ProblemView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .principal) {
-                Text("中1 > 一次方程式")
+                Text(breadcrumb)
                     .font(TKType.caption)
                     .foregroundStyle(TKColor.textSecondary)
             }
         }
         .sheet(isPresented: $showMemo) { MemoSheet() }
         .sheet(isPresented: $showCalculator) { CalculatorSheet() }
+    }
+
+    private var breadcrumb: String {
+        if let problem = data.problem(id: problemId),
+           let unit = data.unit(id: problem.unitId) {
+            return "\(unit.grade.rawValue) > \(unit.title)"
+        }
+        return "解け√ルート"
+    }
+
+    private var missingProblem: some View {
+        VStack(spacing: TKSpacing.md) {
+            Text("この問題を読み込めませんでした。")
+                .font(TKType.subtitle)
+                .foregroundStyle(TKColor.textPrimary)
+            Text("単元一覧から、別の問題を選んでください。")
+                .font(TKType.caption)
+                .foregroundStyle(TKColor.textSecondary)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(TKSpacing.lg)
     }
 
     @ViewBuilder

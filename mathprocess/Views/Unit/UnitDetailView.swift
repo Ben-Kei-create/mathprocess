@@ -155,11 +155,14 @@ struct UnitDetailView: View {
     }
 
     private func levelTitle(_ lv: Int) -> String {
+        if let concept = data.levelConcept(unitId: unitId, level: lv) {
+            return concept
+        }
         switch lv {
         case 1: return "まずはここから"
-        case 2: return "符号と組み合わせ"
-        case 3: return "両辺に同じ操作"
-        case 4: return "カッコ・分数・文章題"
+        case 2: return "少しずつ組み合わせる"
+        case 3: return "新しい考え方を1つ足す"
+        case 4: return "応用"
         case 5: return "総合"
         default: return ""
         }

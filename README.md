@@ -1,6 +1,6 @@
 # 解け√ルート (Toke Root)
 
-Japanese middle-school math learning app — MVP prototype.
+Japanese middle-school math learning app. Version 1.0 is prepared for App Store submission.
 
 > 「解けないを、解けるルートに変える。」
 
@@ -10,21 +10,23 @@ A calm, focused math recovery app for Japanese junior-high students.
 Not a quiz app, not a camera-solver, not an AI tutor — a step-by-step
 **route back to "I know what to do next."**
 
-## MVP Scope
+## Scope (1.0)
 
-The prototype ships three 中1 units:
+Version 1.0 ships five units:
 
 - **正負の数** — adding/subtracting/multiplying signed numbers
 - **文字式** — coefficients, like-terms, distributive law, substitution
 - **一次方程式** — Lv.1 一手の移項 → Lv.5 両辺カッコ・分数・文章題
+- **一次関数** — slope, intercept, graphs
+- **二次方程式** — square roots, factoring, quadratic formula
 
-The data model and navigation are designed so future units (一次関数,
-二次方程式, 三平方の定理, …) plug in without redesign — drop a new JSON
-file and a row in `units.json`.
+The data model and navigation are designed so future units (三平方の定理
+など) plug in without redesign — drop a new JSON file and a row in
+`units.json`.
 
 All problems, hints, mistake tags, recovery sets and step-by-step
 explanations are **local structured data** (JSON + Swift models). No
-generative AI in the MVP.
+generative AI. Version 1.0 has no ads and no in-app purchases.
 
 ## Stack
 
@@ -42,7 +44,7 @@ mathprocess/
   App/             TokeRootApp + RootView + MainTabs
   Models/          Problem, Step, MistakeTag, Unit, StudyLog, …
   Data/            *.json content (units, problems, mistake tags, …)
-  Services/        DataService, ProgressStore, RouteEngine, AdSlot
+  Services/        DataService, ProgressStore, RouteEngine
   Theme/           TKColor, TKType, TKSpacing
   Components/      Reusable cards, buttons, equation views
   Views/           One folder per feature screen
@@ -55,7 +57,7 @@ mathprocess/
 1. Onboarding (time + lifestyle → daily recommendation)
 2. Route diagnosis test (5 problems, no shaming score)
 3. Home with 「つづきから」 + 今日のルート診断 + 今週カレンダー (✓ ○ ◎ -)
-4. Unit selection — three units active, others 準備中
+4. Unit selection — five units active; unfinished units stay hidden in 1.0
 5. **Unit detail with difficulty progression** — Lv.1 → Lv.5 ladder,
    problems unlock as the user clears each level
 6. Problem screen — 「次の一手」 mode
@@ -65,10 +67,9 @@ mathprocess/
 10. Study log + month calendar habit grid
 11. Handwritten memo sheet (PencilKit)
 12. Mini calculator
-13. Settings + remove-ads placeholder
+13. Settings, including Support and Privacy Policy links
 
-Ad slots are wired into non-learning screens only — never inside the
-problem flow.
+Version 1.0 does not show ads.
 
 ## Difficulty progression
 
@@ -88,6 +89,9 @@ simulator. The project uses Xcode 16's `PBXFileSystemSynchronizedRootGroup`,
 so any new file dropped into `mathprocess/` is automatically included
 in the build — no manual project editing needed.
 
+App Store copy, privacy answers, and Mac archive steps are in
+`AppStore_Metadata.md` and `SUBMISSION.md`.
+
 ## File map
 
 | Concern              | Path                                       |
@@ -100,7 +104,6 @@ in the build — no manual project editing needed.
 | Data loader          | `mathprocess/Services/DataService.swift`   |
 | Persisted state      | `mathprocess/Services/ProgressStore.swift` |
 | Rule-based engine    | `mathprocess/Services/RouteEngine.swift`   |
-| Ad slot placeholder  | `mathprocess/Services/AdSlot.swift`        |
 | Theme                | `mathprocess/Theme/*.swift`                |
 | Reusable UI          | `mathprocess/Components/*.swift`           |
 | Onboarding           | `mathprocess/Views/Onboarding/`            |

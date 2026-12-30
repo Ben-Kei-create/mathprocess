@@ -23,14 +23,18 @@ struct UnitSelectView: View {
         let units = data.units
             .filter { $0.grade == grade && $0.status == .available }  // 1.0 では準備中の単元を出さない
             .sorted { $0.order < $1.order }
-        return VStack(alignment: .leading, spacing: TKSpacing.sm) {
-            Text("\(grade.rawValue) ルート")
-                .font(TKType.subtitle)
-                .foregroundStyle(TKColor.textPrimary)
+        return Group {
+            if !units.isEmpty {
+                VStack(alignment: .leading, spacing: TKSpacing.sm) {
+                    Text("\(grade.rawValue) ルート")
+                        .font(TKType.subtitle)
+                        .foregroundStyle(TKColor.textPrimary)
 
-            VStack(spacing: TKSpacing.sm) {
-                ForEach(units) { unit in
-                    row(for: unit)
+                    VStack(spacing: TKSpacing.sm) {
+                        ForEach(units) { unit in
+                            row(for: unit)
+                        }
+                    }
                 }
             }
         }

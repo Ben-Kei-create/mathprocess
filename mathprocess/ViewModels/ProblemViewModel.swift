@@ -44,8 +44,24 @@ final class ProblemViewModel {
         self.startedAt = Date()
     }
 
-    var currentStep: ProblemStep { problem.steps[stepIndex] }
-    var totalSteps: Int { problem.steps.count }
+    var currentStep: ProblemStep {
+        let steps = problem.steps
+        guard !steps.isEmpty else {
+            return ProblemStep(
+                id: "missing",
+                prompt: "この問題を読み込めませんでした。",
+                equationBefore: problem.equation,
+                choices: [
+                    .init(id: "a", label: "もどる", isCorrect: true, mistakeTagId: nil)
+                ],
+                explanationCaption: "",
+                equationAfter: problem.finalAnswer,
+                highlight: nil
+            )
+        }
+        return steps[min(stepIndex, steps.count - 1)]
+    }
+    var totalSteps: Int { max(problem.steps.count, 1) }
 
     /// Equation visible in the card right now.
     var displayedEquation: String {
